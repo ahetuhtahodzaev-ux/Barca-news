@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07152f"><title>BARÇA NEWS</title>
+<style>
+:root{--navy:#07152f;--blue:#123b78;--red:#a7193f;--gold:#e7bd59;--ink:#f7f8fc;--muted:#aab6cb}
+*{box-sizing:border-box}body{margin:0;background:#071225;color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#06132c,#132f65 55%,#741b3c);padding:22px 18px 18px;border-bottom:1px solid #ffffff20}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;letter-spacing:1px;font-size:23px}.brand span{color:var(--gold)}
+select,button{background:#10284e;color:white;border:1px solid #ffffff30;border-radius:10px;padding:10px;font-size:14px}
+.hero{margin-top:24px}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:1.5px}.hero h1{font-size:29px;line-height:1.1;margin:8px 0}.hero p{color:#d5deed;margin:0;font-size:14px}
+nav{display:flex;gap:8px;overflow:auto;padding:13px 15px;background:#0a1a36;position:sticky;top:0;z-index:3}
+nav button{white-space:nowrap;border:0;background:#142b50}nav button.active{background:var(--red)}
+main{max-width:900px;margin:auto;padding:18px 15px 40px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:8px 0 14px}.sectionhead h2{font-size:19px;margin:0}.status{font-size:12px;color:var(--muted)}
+.feature{border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#193c75,#741b3c);padding:20px;margin-bottom:18px;min-height:145px;display:flex;flex-direction:column;justify-content:end}
+.feature strong{font-size:22px}.feature small{color:#e4d7b4;margin-bottom:7px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:#10213e;border:1px solid #ffffff12;border-radius:14px;overflow:hidden}
+.card img{width:100%;height:145px;object-fit:cover;background:#172e52}.cardbody{padding:13px}.source{font-size:11px;color:var(--gold);font-weight:700}.card h3{font-size:16px;line-height:1.3;margin:7px 0}.card p{font-size:12px;color:var(--muted);line-height:1.45;margin:0 0 10px}.card a{color:#fff;text-decoration:none}.card a:hover{text-decoration:underline}
+.empty{padding:25px;border:1px dashed #ffffff30;border-radius:14px;color:var(--muted);line-height:1.5}.footer{border-top:1px solid #ffffff18;padding:22px 15px;text-align:center;color:#8f9db5;font-size:12px}
+@media(min-width:650px){header{padding:28px calc((100% - 870px)/2)}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand">🔵🔴 BARÇA <span>NEWS</span></div>
+<select id="lang" aria-label="Language"><option value="ru">Русский</option><option value="uz">O‘zbekcha</option><option value="tg">Тоҷикӣ</option></select></div>
+<div class="hero"><div class="eyebrow">MES QUE UN CLUB</div><h1 id="heroTitle">Всё о «Барселоне» — в одном месте</h1><p id="heroText">Новости, трансферы, фотографии и события клуба. Лента обновляется автоматически.</p></div></header>
+<nav><button class="active" data-tab="all" id="tabAll">Все новости</button><button data-tab="transfer" id="tabTransfer">Трансферы</button><button data-tab="team" id="tabTeam">Команда</button><button data-tab="photos" id="tabPhotos">Фото</button></nav>
+<main><div class="feature"><small id="featureTag">BARÇA • НОВОСТИ</small><strong id="featureTitle">Visca el Barça!</strong></div>
+<div class="sectionhead"><h2 id="newsTitle">Последние новости</h2><span class="status" id="status">Загрузка…</span></div>
+<div id="news" class="cards"><div class="empty" id="loading">Загружаем свежие новости о «Барселоне»…</div></div>
+</main><div class="footer" id="footer">BARÇA NEWS • Фанатский информационный сайт. Не является официальным сайтом FC Barcelona.</div>
+<script>
+const copy={
+ru:{heroTitle:'Всё о «Барселоне» — в одном месте',heroText:'Новости, трансферы, фотографии и события клуба. Лента обновляется автоматически.',all:'Все новости',transfer:'Трансферы',team:'Команда',photos:'Фото',news:'Последние новости',loading:'Загружаем свежие новости о «Барселоне»…',updated:'Обновлено',error:'Не удалось загрузить ленту. Попробуйте обновить страницу.',empty:'По этой теме пока нет новостей.',feature:'BARÇA • НОВОСТИ',footer:'BARÇA NEWS • Фанатский информационный сайт. Не является официальным сайтом FC Barcelona.'},
+uz:{heroTitle:'“Barselona” haqida hamma narsa — bir joyda',heroText:'Yangiliklar, transferlar, fotosuratlar va klub voqealari. Lenta avtomatik yangilanadi.',all:'Barcha yangiliklar',transfer:'Transferlar',team:'Jamoa',photos:'Foto',news:'So‘nggi yangiliklar',loading:'“Barselona” yangiliklari yuklanmoqda…',updated:'Yangilandi',error:'Yangiliklarni yuklab bo‘lmadi. Sahifani yangilang.',empty:'Bu mavzuda hozircha yangilik yo‘q.',feature:'BARÇA • YANGILIKLAR',footer:'BARÇA NEWS • Muxlislar uchun axborot sayti. FC Barcelona rasmiy sayti emas.'},
+tg:{heroTitle:'Ҳама хабарҳои «Барселона» — дар як ҷо',heroText:'Хабарҳо, трансферҳо, аксҳо ва рӯйдодҳои клуб. Навор худкор нав мешавад.',all:'Ҳама хабарҳо',transfer:'Трансферҳо',team:'Даста',photos:'Аксҳо',news:'Хабарҳои охирин',loading:'Хабарҳои тозаи «Барселона» бор шуда истодаанд…',updated:'Навсозӣ шуд',error:'Хабарҳоро бор кардан нашуд. Саҳифаро нав кунед.',empty:'Ҳоло дар ин мавзӯъ хабар нест.',feature:'BARÇA • ХАБАРҲО',footer:'BARÇA NEWS • Сомонаи иттилоотӣ барои мухлисон. Сомонаи расмии FC Barcelona нест.'}
+};
+let lang='ru',tab='all',items=[];
+const el=id=>document.getElementById(id);
+function applyLang(){let t=copy[lang];['heroTitle','heroText','newsTitle','loading','footer'].forEach(k=>{if(el(k))el(k).textContent=t[k]});el('tabAll').textContent=t.all;el('tabTransfer').textContent=t.transfer;el('tabTeam').textContent=t.team;el('tabPhotos').textContent=t.photos;el('featureTag').textContent=t.feature;el('status').textContent='';render();}
+el('lang').addEventListener('change',e=>{lang=e.target.value;applyLang()});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');tab=b.dataset.tab;render()});
+function render(){let t=copy[lang],filtered=items.filter(x=>tab==='all'||(tab==='transfer'?/transfer|sign|deal|loan|трансфер|переход|аренда|transfer/i.test(x.title):tab==='team'?/player|coach|flick|yamal|lewandowski|игрок|тренер|ямаль|левандов/i.test(x.title):!!x.image));
+el('news').innerHTML='';if(!filtered.length){el('news').innerHTML='<div class="empty">'+(items.length?t.empty:t.loading)+'</div>';return}
+filtered.slice(0,30).forEach(x=>{let c=document.createElement('article');c.className='card';if(x.image){let im=document.createElement('img');im.src=x.image;im.alt='';im.loading='lazy';c.appendChild(im)}
+let body=document.createElement('div');body.className='cardbody';let src=document.createElement('div');src.className='source';src.textContent=x.source||'BARÇA NEWS';let h=document.createElement('h3'),a=document.createElement('a');a.href=x.link;a.target='_blank';a.rel='noopener';a.textContent=x.title;h.appendChild(a);let p=document.createElement('p');p.textContent=x.date||'';body.append(src,h,p);c.appendChild(body);el('news').appendChild(c)})}
+async function load(){try{let q=encodeURIComponent('FC Barcelona OR Barcelona football');let url='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://news.google.com/rss/search?q='+q+'&hl=en-US&gl=US&ceid=US:en');let r=await fetch(url);if(!r.ok)throw Error('feed');let data=await r.json();if(data.status!=='ok')throw Error('feed');items=(data.items||[]).map(x=>({title:x.title,link:x.link,date:x.pubDate?new Date(x.pubDate).toLocaleString(): '',source:x.author||'Google News',image:x.thumbnail||((x.enclosure||{}).link)||''}));el('status').textContent=copy[lang].updated+' '+new Date().toLocaleTimeString();render();}catch(e){el('news').innerHTML='<div class="empty">'+copy[lang].error+'<br><br><button onclick="load()">Обновить</button></div>';el('status').textContent='';}}
+applyLang();load();setInterval(load,15*60*1000);
+</script></body></html>
